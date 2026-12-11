@@ -988,6 +988,70 @@ test('log4js layouts', (batch) => {
       assert.end();
     });
 
+    t.test(
+      '%x should accept padding and truncation for missing and ' +
+        'non-string tokens',
+      (assert) => {
+        testPattern(
+          assert,
+          layout,
+          event,
+          {},
+          '%-10x{doesNotExist}',
+          'null      '
+        );
+        testPattern(assert, layout, event, {}, '%.2x{doesNotExist}', 'nu');
+        testPattern(
+          assert,
+          layout,
+          event,
+          { pid: () => 12345 },
+          '%.2x{pid}',
+          '12'
+        );
+        testPattern(
+          assert,
+          layout,
+          event,
+          { count: 42 },
+          '%6x{count}',
+          '    42'
+        );
+        assert.end();
+      }
+    );
+
+    t.test('%x should not throw when no tokens are configured', (assert) => {
+      testPattern(assert, layout, event, undefined, '%x{doesNotExist}', 'null');
+      assert.end();
+    });
+
+    t.test(
+      '%X should accept padding and truncation for missing and ' +
+        'non-string context values',
+      (assert) => {
+        const contextEvent = { ...event, context: { userId: 42 } };
+        testPattern(assert, layout, contextEvent, {}, '%6X{userId}', '    42');
+        testPattern(
+          assert,
+          layout,
+          contextEvent,
+          {},
+          '%.3X{doesNotExist}',
+          'nul'
+        );
+        testPattern(
+          assert,
+          layout,
+          contextEvent,
+          {},
+          '%-10X{doesNotExist}',
+          'null      '
+        );
+        assert.end();
+      }
+    );
+
     t.test('%M should output function name', (assert) => {
       testPattern(assert, layout, event, tokens, '%M', functionName);
       assert.end();
