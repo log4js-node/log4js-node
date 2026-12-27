@@ -62,6 +62,7 @@ These appenders are maintained by its own authors and may be useful for you:
 - [udp](https://github.com/iassasin/log4js-udp-appender)
 - [cloudwatch](https://github.com/xseman/log4js-appender-cloudwatch)
 - [sentry](https://github.com/xseman/log4js-appender-sentry)
+- [betterstack](https://github.com/xseman/log4js-appender-betterstack)
 
 ## Custom Appenders
 
